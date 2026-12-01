@@ -3,6 +3,7 @@ import time
 import requests
 import datetime
 from datetime import datetime
+from pnrj_constantes import nome_serie
 
 class ApiBcb():
 
@@ -26,7 +27,7 @@ class ApiBcb():
             return df
         
         elif response.status_code == 404:
-                print(f"Índice {codigo_bcb} não encontradao na API do Banco Central. Código de status: {response.status_code}")
+                print(f"Índice {nome_serie(codigo_bcb)} não encontradao na API do Banco Central. Código de status: {response.status_code}")
 
         else:
             print(f"Erro ao acessar a API. Código de status: {response.status_code}")
@@ -62,7 +63,7 @@ class ApiBcb():
             # Definir timeout de 10 segundos para a solicitacao
             response = requests.get(url, timeout=10)
             # Definir atraso de 10 segundos para a proxima requisição            
-            time.sleep(10)
+            time.sleep(5)
             
             if response.status_code == 200:
                 try:
@@ -72,7 +73,7 @@ class ApiBcb():
                     return None
 
             elif response.status_code == 404:
-                print(f"Índice não encontradao na API do Banco Central. Código de status: {response.status_code}")
+                print(f"Índice {nome_serie(codigo_bcb)} não encontradao na API do Banco Central. Código de status: {response.status_code}")
                  
             # else:                
             #     erro = response.json().get("erro")
