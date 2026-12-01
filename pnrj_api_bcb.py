@@ -26,7 +26,7 @@ class ApiBcb():
             return df
         
         elif response.status_code == 404:
-                print(f"Índice não encontradao na API do Banco Central. Código de status: {response.status_code}")
+                print(f"Índice {codigo_bcb} não encontradao na API do Banco Central. Código de status: {response.status_code}")
 
         else:
             print(f"Erro ao acessar a API. Código de status: {response.status_code}")

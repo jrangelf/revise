@@ -96,7 +96,7 @@ class Indexadores:
             loop nao fique infito'''
 
             tentativas = 0
-            max_tentativas = 10
+            max_tentativas = 2
 
             while indexes:
                 tentativas += 1                            
